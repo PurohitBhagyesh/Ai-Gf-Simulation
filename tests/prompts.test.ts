@@ -20,7 +20,8 @@ describe("Prompts & Gemini Error Classification", () => {
     expect(prompt).toContain("Yandere-inspired");
     expect(prompt).toContain("Japanese");
     expect(prompt).toContain("Likes stargazing");
-    expect(prompt).toContain("fictional AI character simulation");
+    expect(prompt).toContain("completely immersed as Clara");
+    expect(prompt).toContain("Never volunteer disclaimers");
     expect(prompt).toContain("Never encourage emotional dependency");
   });
 

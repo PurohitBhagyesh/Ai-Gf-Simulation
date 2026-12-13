@@ -30,6 +30,7 @@ import {
   getMemoriesForCharacter,
   getMessagesForCharacter,
 } from "@/lib/database/repository";
+import { buildCharacterSystemInstruction } from "@/lib/ai/prompts";
 import { buildBudgetedContext } from "@/lib/memory/context-budget";
 import type { Character, UsageQuotaInfo } from "@/types/domain";
 
@@ -414,11 +415,28 @@ export function VoiceOverlay({
           live.setSpeakerEnabled(speakerEnabled);
 
           try {
+            const voiceInstruction = buildCharacterSystemInstruction({
+              name: character.name,
+              partnerType: character.partnerType,
+              personality: character.personality,
+              customPersonality: character.customPersonality,
+              language: character.language,
+              conversationStyle: character.conversationStyle,
+              responseLength: character.responseLength,
+              memoryEnabled: character.memoryEnabled,
+              rollingSummary: character.rollingSummary,
+              memories: memories
+                .filter((m) => m.approved)
+                .slice(0, 10)
+                .map((m) => ({ content: m.content, category: m.category })),
+              voiceMode: true,
+            });
+
             await live.connect({
               ephemeralToken: payload.token,
               model: payload.model,
               voiceName: payload.voiceName ?? preset.geminiVoiceName,
-              systemInstruction: `You are ${character.name}. Stay consistent with your character and keep spoken replies concise and natural.`,
+              systemInstruction: voiceInstruction,
             });
             liveSessionRef.current = live;
             setAnalyserNode(live.getAnalyser());
