@@ -201,7 +201,7 @@ export async function POST(request: NextRequest) {
           }
         } catch (err) {
           if (!request.signal.aborted) {
-            const classified = classifyGeminiError(err);
+            const classified = classifyGeminiError(err, geminiStatus.chatModel);
             controller.enqueue(
               formatNdjsonLine({
                 type: "error",

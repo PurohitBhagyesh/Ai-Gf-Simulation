@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
     attachSessionCookie(res, cookieValueToSet);
     return res;
   } catch (err) {
-    const classified = classifyGeminiError(err);
+    const classified = classifyGeminiError(err, geminiStatus.liveModel);
     const res = NextResponse.json(
       {
         mode: "fallback",

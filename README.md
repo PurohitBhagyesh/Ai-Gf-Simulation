@@ -89,8 +89,8 @@ Create `.env.local` from `.env.example`:
 
 ```env
 GEMINI_API_KEY=
-GEMINI_MODEL=gemini-2.5-flash
-GEMINI_LIVE_MODEL=gemini-2.5-flash-native-audio-preview-12-2025
+GEMINI_MODEL=gemini-4-hydrogen
+GEMINI_LIVE_MODEL=gemini-4-live
 RATE_LIMIT_REDIS_URL=
 RATE_LIMIT_REDIS_TOKEN=
 DAILY_MESSAGE_LIMIT=20
@@ -103,7 +103,7 @@ ALLOWED_ORIGIN=
 
 1. Obtain an API key from [Google AI Studio](https://aistudio.google.com/).
 2. Set `GEMINI_API_KEY` in `.env.local` (never prefix with `NEXT_PUBLIC_`).
-3. Set `GEMINI_MODEL` to your preferred text streaming model (e.g. `gemini-2.5-flash`) and `GEMINI_LIVE_MODEL` to a Live-compatible native audio model (e.g. `gemini-2.5-flash-native-audio-preview-12-2025`).
+3. Set `GEMINI_MODEL` to your preferred text streaming model (e.g. `gemini-4-hydrogen` or `gemini-3.8-flash`) and `GEMINI_LIVE_MODEL` to a Live-compatible native audio model (e.g. `gemini-4-live`).
 
 ### Rate-Limit Storage Setup
 

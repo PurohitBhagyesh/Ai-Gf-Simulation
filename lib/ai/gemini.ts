@@ -1,7 +1,7 @@
 import { GoogleGenAI } from "@google/genai";
 
-export const DEFAULT_CHAT_MODEL = "gemini-2.5-flash";
-export const DEFAULT_LIVE_MODEL = "gemini-2.5-flash-native-audio-preview-12-2025";
+export const DEFAULT_CHAT_MODEL = "gemini-4-hydrogen";
+export const DEFAULT_LIVE_MODEL = "gemini-4-live";
 
 export function getGeminiConfigStatus() {
   const apiKey = process.env.GEMINI_API_KEY?.trim() ?? "";
@@ -54,7 +54,10 @@ export class GeminiServiceError extends Error {
   }
 }
 
-export function classifyGeminiError(error: unknown): GeminiServiceError {
+export function classifyGeminiError(
+  error: unknown,
+  modelName?: string
+): GeminiServiceError {
   if (error instanceof GeminiServiceError) {
     return error;
   }
@@ -105,11 +108,12 @@ export function classifyGeminiError(error: unknown): GeminiServiceError {
     msg.includes("not found") ||
     msg.includes("not supported") ||
     msg.includes("deprecated") ||
-    msg.includes("model") && msg.includes("404")
+    (msg.includes("model") && msg.includes("404"))
   ) {
+    const modelLabel = modelName ? ` ("${modelName}")` : "";
     return new GeminiServiceError(
       "MODEL_UNAVAILABLE",
-      "The configured Gemini model is unavailable. Update GEMINI_MODEL or GEMINI_LIVE_MODEL in your environment.",
+      `The configured Gemini model${modelLabel} is unavailable. Update GEMINI_MODEL or GEMINI_LIVE_MODEL in your environment (e.g. gemini-4-hydrogen / gemini-4-live).`,
       502
     );
   }

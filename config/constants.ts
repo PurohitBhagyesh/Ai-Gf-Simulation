@@ -30,19 +30,19 @@ export const RESPONSE_LENGTH_CONFIG: Record<
   concise: {
     label: "Concise",
     description: "Short, crisp replies of 1 to 3 sentences.",
-    maxOutputTokens: 260,
+    maxOutputTokens: 800,
     guidance: "Keep replies brief and conversational (1-3 sentences unless asked for detail).",
   },
   balanced: {
     label: "Balanced",
     description: "Natural conversational depth with room for warmth.",
-    maxOutputTokens: 560,
+    maxOutputTokens: 1400,
     guidance: "Write natural, moderately paced replies (2-5 sentences) that invite dialogue.",
   },
   detailed: {
     label: "Detailed",
     description: "Expressive, immersive responses with vivid scene cues.",
-    maxOutputTokens: 960,
+    maxOutputTokens: 2200,
     guidance: "Offer rich, expressive replies with thoughtful nuance while staying conversational.",
   },
 };
