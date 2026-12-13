@@ -1,26 +1,150 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  --bg-page: #FFF7F4;
+  --bg-sidebar: #F7EAE5;
+  --bg-surface: #FFFFFF;
+  --bg-raised: #F1DFD9;
+  --text-primary: #263D3B;
+  --text-secondary: #435E5B;
+  --text-muted: #5A7370;
+  --accent-teal: #3D5B59;
+  --accent-teal-hover: #314B49;
+  --accent-teal-fg: #FFF7F4;
+  --accent-salmon: #FCB5AC;
+  --accent-salmon-hover: #F7A196;
+  --accent-salmon-fg: #263D3B;
+  --border-hairline: rgba(38, 61, 59, 0.11);
+  --border-strong: rgba(38, 61, 59, 0.22);
+  --status-positive: #2D6A4F;
+  --status-negative: #B9383D;
+  --shadow-subtle: 0 1px 2px rgba(38, 61, 59, 0.05);
+  --shadow-floating: 0 8px 24px rgba(38, 61, 59, 0.08);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg-page: #182725;
+  --bg-sidebar: #13201E;
+  --bg-surface: #1E302E;
+  --bg-raised: #263D3B;
+  --text-primary: #F8EAE6;
+  --text-secondary: #D4C3BE;
+  --text-muted: #A99B97;
+  --accent-teal: #3D5B59;
+  --accent-teal-hover: #496D6B;
+  --accent-teal-fg: #F8EAE6;
+  --accent-salmon: #FCB5AC;
+  --accent-salmon-hover: #F7A196;
+  --accent-salmon-fg: #182725;
+  --border-hairline: rgba(248, 234, 230, 0.10);
+  --border-strong: rgba(248, 234, 230, 0.22);
+  --status-positive: #6CD0A2;
+  --status-negative: #F28B82;
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.18);
+  --shadow-floating: 0 12px 32px rgba(0, 0, 0, 0.32);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-page: var(--bg-page);
+  --color-sidebar: var(--bg-sidebar);
+  --color-surface: var(--bg-surface);
+  --color-raised: var(--bg-raised);
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-teal: var(--accent-teal);
+  --color-teal-hover: var(--accent-teal-hover);
+  --color-teal-fg: var(--accent-teal-fg);
+  --color-salmon: var(--accent-salmon);
+  --color-salmon-hover: var(--accent-salmon-hover);
+  --color-salmon-fg: var(--accent-salmon-fg);
+  --color-hairline: var(--border-hairline);
+  --color-hairline-strong: var(--border-strong);
+  --color-positive: var(--status-positive);
+  --color-negative: var(--status-negative);
+  --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  height: 100%;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100dvh;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings for WCAG 2.2 AA keyboard navigation */
+:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--accent-salmon);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+/* Safe area support for mobile keyboards & iOS notches */
+.pb-safe {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(12px, env(safe-area-inset-top));
 }
