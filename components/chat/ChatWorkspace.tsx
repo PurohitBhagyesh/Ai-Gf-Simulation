@@ -16,6 +16,7 @@ import { Sidebar } from "@/components/layout/Sidebar";
 import { useThemeSettings } from "@/components/layout/ThemeProvider";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
+import { SketchBackdrop } from "@/components/ui/SketchBackdrop";
 import { useToast } from "@/components/ui/Toast";
 import { useCharacters } from "@/hooks/useCharacters";
 import { useChat } from "@/hooks/useChat";
@@ -273,59 +274,64 @@ export function ChatWorkspace() {
 
   if (characters.length === 0) {
     return (
-      <div className="flex h-dvh bg-page">
+      <div className="relative flex h-dvh bg-page">
+        <SketchBackdrop variant="ambient" />
+        <div className="relative z-10 flex flex-1">
+          <Sidebar
+            items={items}
+            activeCharacterId={null}
+            onSelectCharacter={handleSelectCharacter}
+            collapsed={sidebarCollapsed}
+            onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+            mobileOpen={mobileOpen}
+            onCloseMobile={() => setMobileOpen(false)}
+          />
+          <main
+            id="main-content"
+            className="flex flex-1 flex-col items-center justify-center px-6 text-center"
+          >
+            <h1 className="font-serif text-[32px] font-normal text-ink">
+              Create your first character
+            </h1>
+            <p className="mt-2 max-w-md text-[14px] leading-relaxed text-ink-secondary">
+              You do not have any fictional characters saved locally yet. Create one in three quick steps to start chatting or using voice mode.
+            </p>
+            <div className="mt-6 flex gap-3">
+              <Link href="/create">
+                <Button
+                  variant="primary"
+                  size="lg"
+                  className="dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover"
+                >
+                  <Plus className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Create Character</span>
+                </Button>
+              </Link>
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="relative flex h-dvh w-full overflow-hidden bg-page">
+      <SketchBackdrop variant="ambient" />
+      <div className="relative z-10 flex h-full w-full overflow-hidden">
         <Sidebar
           items={items}
-          activeCharacterId={null}
+          activeCharacterId={activeCharacter?.id ?? null}
           onSelectCharacter={handleSelectCharacter}
           collapsed={sidebarCollapsed}
           onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
           mobileOpen={mobileOpen}
           onCloseMobile={() => setMobileOpen(false)}
         />
+
         <main
           id="main-content"
-          className="flex flex-1 flex-col items-center justify-center px-6 text-center"
+          className="relative flex min-w-0 flex-1 flex-col"
         >
-          <h1 className="font-serif text-[32px] font-normal text-ink">
-            Create your first character
-          </h1>
-          <p className="mt-2 max-w-md text-[14px] leading-relaxed text-ink-secondary">
-            You do not have any fictional characters saved locally yet. Create one in three quick steps to start chatting or using voice mode.
-          </p>
-          <div className="mt-6 flex gap-3">
-            <Link href="/create">
-              <Button
-                variant="primary"
-                size="lg"
-                className="dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover"
-              >
-                <Plus className="h-4 w-4" strokeWidth={1.5} />
-                <span>Create Character</span>
-              </Button>
-            </Link>
-          </div>
-        </main>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex h-dvh w-full overflow-hidden bg-page">
-      <Sidebar
-        items={items}
-        activeCharacterId={activeCharacter?.id ?? null}
-        onSelectCharacter={handleSelectCharacter}
-        collapsed={sidebarCollapsed}
-        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-        mobileOpen={mobileOpen}
-        onCloseMobile={() => setMobileOpen(false)}
-      />
-
-      <main
-        id="main-content"
-        className="relative flex min-w-0 flex-1 flex-col bg-page"
-      >
         <OfflineBanner />
 
         {activeCharacter ? (
@@ -498,7 +504,8 @@ export function ChatWorkspace() {
             </Dialog>
           </>
         ) : null}
-      </main>
+        </main>
+      </div>
     </div>
   );
 }

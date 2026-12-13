@@ -1,6 +1,7 @@
 import { ArrowLeft } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SketchBackdrop } from "@/components/ui/SketchBackdrop";
 
 export const metadata: Metadata = {
   title: "How to Use",
@@ -53,8 +54,9 @@ const GUIDE_STEPS: Array<{ title: string; body: string }> = [
 
 export default function GuidePage() {
   return (
-    <main id="main-content" className="min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12">
-      <div className="mx-auto max-w-3xl space-y-8">
+    <main id="main-content" className="relative min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12">
+      <SketchBackdrop variant="ambient" />
+      <div className="relative z-10 mx-auto max-w-3xl space-y-8">
         <div className="flex items-center justify-between">
           <Link
             href="/chat"

@@ -15,6 +15,7 @@ import * as React from "react";
 import { CharacterAvatar } from "@/components/characters/CharacterAvatar";
 import { StepIndicator } from "@/components/onboarding/StepIndicator";
 import { Button } from "@/components/ui/Button";
+import { SketchBackdrop } from "@/components/ui/SketchBackdrop";
 import { useToast } from "@/components/ui/Toast";
 import {
   AVATAR_STYLES,
@@ -245,9 +246,10 @@ export function CharacterWizard() {
     return (
       <main
         id="main-content"
-        className="flex min-h-dvh items-center justify-center bg-page px-6 py-12"
+        className="relative flex min-h-dvh items-center justify-center bg-page px-6 py-12"
       >
-        <div className="w-full max-w-md rounded-2xl border border-hairline bg-surface p-6 text-center">
+        <SketchBackdrop variant="ambient" />
+        <div className="relative z-10 w-full max-w-md rounded-2xl border border-hairline bg-surface p-6 text-center">
           <h1 className="font-serif text-[28px] font-normal text-ink">
             Character limit reached
           </h1>
@@ -267,9 +269,10 @@ export function CharacterWizard() {
   return (
     <main
       id="main-content"
-      className="min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12"
+      className="relative min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12"
     >
-      <div className="mx-auto w-full max-w-3xl">
+      <SketchBackdrop variant="ambient" />
+      <div className="relative z-10 mx-auto w-full max-w-3xl">
         <div className="mb-8 flex items-center justify-between gap-4">
           <Link
             href={count > 0 ? "/chat" : "/"}

@@ -13,6 +13,7 @@ import * as React from "react";
 import { CharacterAvatar } from "@/components/characters/CharacterAvatar";
 import { useThemeSettings } from "@/components/layout/ThemeProvider";
 import { Button } from "@/components/ui/Button";
+import { SketchBackdrop } from "@/components/ui/SketchBackdrop";
 import { AudioWaveform } from "@/components/voice/AudioWaveform";
 import { VOICE_PRESETS } from "@/config/constants";
 import { getPersonalityMeta } from "@/config/characters";
@@ -574,8 +575,10 @@ export function VoiceOverlay({
       aria-label={`Voice conversation with ${character.name}`}
       className="fixed inset-0 z-50 flex h-dvh flex-col justify-between overflow-y-auto bg-page px-4 pt-safe pb-safe text-ink sm:px-8 sm:py-6"
     >
+      <SketchBackdrop variant="ambient" />
+
       {/* Top status bar */}
-      <div className="mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between py-1">
+      <div className="relative z-10 mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between py-1">
         <div className="min-w-0 pr-3">
           <p className="truncate text-[15px] font-medium text-ink">{character.name}</p>
           <p className="truncate text-[12px] text-ink-muted">
@@ -594,7 +597,7 @@ export function VoiceOverlay({
       </div>
 
       {/* Central presence orb, avatar, waveform, and live subtitles */}
-      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center py-3 text-center sm:py-4">
+      <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center py-3 text-center sm:py-4">
         <div className="relative flex shrink-0 items-center justify-center">
           <motion.div
             animate={
@@ -714,7 +717,7 @@ export function VoiceOverlay({
       </div>
 
       {/* Bottom controls */}
-      <div className="mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-2.5 border-t border-hairline pt-3 sm:gap-3 sm:pt-4">
+      <div className="relative z-10 mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-2.5 border-t border-hairline pt-3 sm:gap-3 sm:pt-4">
         <div className="grid grid-cols-2 gap-2 sm:gap-3">
           <label className="flex flex-col gap-1 rounded-xl border border-hairline bg-surface px-3 py-2 text-[12px] text-ink-secondary sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:text-[13px]">
             <span>Volume</span>

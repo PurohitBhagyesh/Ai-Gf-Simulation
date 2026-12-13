@@ -16,6 +16,7 @@ import * as React from "react";
 import { useThemeSettings } from "@/components/layout/ThemeProvider";
 import { Button } from "@/components/ui/Button";
 import { Dialog } from "@/components/ui/Dialog";
+import { SketchBackdrop } from "@/components/ui/SketchBackdrop";
 import { Switch } from "@/components/ui/Switch";
 import { useToast } from "@/components/ui/Toast";
 import {
@@ -180,8 +181,9 @@ export function SettingsView() {
   ];
 
   return (
-    <main id="main-content" className="min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12">
-      <div className="mx-auto max-w-3xl space-y-8">
+    <main id="main-content" className="relative min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12">
+      <SketchBackdrop variant="ambient" />
+      <div className="relative z-10 mx-auto max-w-3xl space-y-8">
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/chat"
