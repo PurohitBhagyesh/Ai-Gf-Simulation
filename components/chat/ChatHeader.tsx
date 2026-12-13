@@ -87,9 +87,9 @@ export function ChatHeader({
             type="button"
             onClick={onToggleMobileDrawer}
             aria-label="Open character drawer"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink-secondary hover:bg-raised hover:text-ink lg:hidden cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface text-ink shadow-(--shadow-subtle) hover:bg-raised active:scale-[0.97] transition-[background-color,transform] lg:hidden cursor-pointer"
           >
-            <Menu className="h-4 w-4" strokeWidth={1.5} />
+            <Menu className="h-4 w-4" strokeWidth={1.75} />
           </button>
 
           {sidebarCollapsed ? (
@@ -137,7 +137,7 @@ export function ChatHeader({
             onClick={onToggleSearch}
             aria-label={searchOpen ? "Close conversation search" : "Search conversation"}
             aria-expanded={searchOpen}
-            className="h-9 px-2.5"
+            className="h-10 w-10 rounded-xl p-0 sm:h-9 sm:w-auto sm:px-2.5"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
           </Button>
@@ -146,10 +146,10 @@ export function ChatHeader({
             variant="primary"
             size="sm"
             onClick={onOpenVoice}
-            className="h-9 dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover"
+            className="h-10 rounded-xl px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover sm:h-9"
           >
-            <AudioLines className="h-4 w-4" strokeWidth={1.5} />
-            <span className="hidden sm:inline">Voice</span>
+            <AudioLines className="h-4 w-4" strokeWidth={1.75} />
+            <span className="hidden min-[380px]:inline">Voice</span>
           </Button>
 
           <div ref={menuRef} className="relative">
@@ -160,6 +160,7 @@ export function ChatHeader({
               aria-label="Character options"
               aria-expanded={menuOpen}
               aria-haspopup="menu"
+              className="h-10 w-10 rounded-xl sm:h-9 sm:w-9"
             >
               <MoreVertical className="h-4 w-4" strokeWidth={1.5} />
             </Button>

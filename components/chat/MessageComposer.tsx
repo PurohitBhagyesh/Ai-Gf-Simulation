@@ -136,7 +136,7 @@ export function MessageComposer({
                   : "Dictate with microphone"
                 : "Microphone dictation unsupported in this browser"
             }
-            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors cursor-pointer sm:h-9 sm:w-9 sm:rounded-lg ${
               dictating
                 ? "bg-salmon text-salmon-fg"
                 : "text-ink-muted hover:bg-raised hover:text-ink"

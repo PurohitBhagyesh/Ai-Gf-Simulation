@@ -211,14 +211,14 @@ export function Sidebar({
 
       <nav
         aria-label="Application utilities"
-        className="border-t border-hairline p-3"
+        className="border-t border-hairline p-3 pb-safe"
       >
         <ul className="space-y-0.5">
           <li>
             <Link
               href="/settings"
               onClick={isMobile ? onCloseMobile : undefined}
-              className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors"
+              className="flex h-11 items-center gap-2.5 rounded-xl px-3 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors lg:h-9 lg:rounded-lg lg:px-2.5"
             >
               <Settings className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} />
               <span>Settings</span>
@@ -228,7 +228,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={() => void cycleTheme()}
-              className="flex h-9 w-full items-center justify-between rounded-lg px-2.5 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors cursor-pointer"
+              className="flex h-11 w-full items-center justify-between rounded-xl px-3 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors cursor-pointer lg:h-9 lg:rounded-lg lg:px-2.5"
             >
               <span className="flex items-center gap-2.5">
                 <ThemeIcon className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} />
@@ -241,7 +241,7 @@ export function Sidebar({
             <Link
               href="/guide"
               onClick={isMobile ? onCloseMobile : undefined}
-              className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors"
+              className="flex h-11 items-center gap-2.5 rounded-xl px-3 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors lg:h-9 lg:rounded-lg lg:px-2.5"
             >
               <BookOpen className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} />
               <span>How to Use</span>
@@ -251,7 +251,7 @@ export function Sidebar({
             <Link
               href="/privacy"
               onClick={isMobile ? onCloseMobile : undefined}
-              className="flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors"
+              className="flex h-11 items-center gap-2.5 rounded-xl px-3 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors lg:h-9 lg:rounded-lg lg:px-2.5"
             >
               <Shield className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} />
               <span>Privacy</span>
@@ -261,7 +261,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={() => setAboutOpen(true)}
-              className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors cursor-pointer"
+              className="flex h-11 w-full items-center gap-2.5 rounded-xl px-3 text-[14px] text-ink-secondary hover:bg-raised hover:text-ink transition-colors cursor-pointer lg:h-9 lg:rounded-lg lg:px-2.5"
             >
               <Info className="h-4 w-4 shrink-0 text-ink-muted" strokeWidth={1.5} />
               <span>About</span>

@@ -273,15 +273,15 @@ export function CharacterWizard() {
     >
       <SketchBackdrop variant="page" />
       <div className="relative z-10 mx-auto w-full max-w-3xl">
-        <div className="mb-8 flex items-center justify-between gap-4">
+        <div className="mb-6 flex items-center justify-between gap-4 sm:mb-8">
           <Link
             href={count > 0 ? "/chat" : "/"}
-            className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-secondary hover:text-ink transition-colors"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-hairline bg-surface px-4 text-[14px] font-medium text-ink shadow-(--shadow-subtle) transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98] sm:h-10"
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
             <span>{count > 0 ? "Back to Workspace" : "Back"}</span>
           </Link>
-          <span className="font-mono text-[12px] tabular-nums text-ink-muted">
+          <span className="rounded-lg border border-hairline bg-surface px-3 py-1.5 font-mono text-[12px] tabular-nums text-ink-secondary">
             {count} / {MAX_CHARACTERS} characters
           </span>
         </div>
@@ -840,14 +840,19 @@ export function CharacterWizard() {
             </p>
           ) : null}
 
-          <div className="mt-6 flex items-center justify-between gap-4">
+          <div className="sticky bottom-0 z-20 -mx-4 mt-6 flex items-center justify-between gap-3 border-t border-hairline bg-page/95 px-4 pt-3 pb-safe backdrop-blur-sm sm:static sm:mx-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:py-0 sm:backdrop-blur-none">
             {draft.step > 1 ? (
-              <Button variant="secondary" size="lg" onClick={handleBack}>
-                <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+              <Button
+                variant="secondary"
+                size="lg"
+                onClick={handleBack}
+                className="h-12 flex-1 rounded-xl sm:flex-none sm:min-w-32"
+              >
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
                 <span>Back</span>
               </Button>
             ) : (
-              <div />
+              <div className="hidden sm:block" />
             )}
 
             {draft.step < 3 ? (
@@ -855,10 +860,10 @@ export function CharacterWizard() {
                 variant="primary"
                 size="lg"
                 onClick={handleContinue}
-                className="dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover"
+                className="h-12 flex-1 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover sm:flex-none sm:min-w-40"
               >
                 <span>Continue</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Button>
             ) : (
               <Button
@@ -866,10 +871,10 @@ export function CharacterWizard() {
                 variant="primary"
                 size="lg"
                 disabled={creating}
-                className="dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover"
+                className="h-12 flex-1 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover sm:flex-none sm:min-w-44"
               >
                 <span>{creating ? "Creating" : "Create Character"}</span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowRight className="h-4 w-4" strokeWidth={1.75} />
               </Button>
             )}
           </div>

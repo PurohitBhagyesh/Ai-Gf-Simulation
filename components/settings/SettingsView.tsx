@@ -187,9 +187,9 @@ export function SettingsView() {
         <div className="flex items-center justify-between gap-4">
           <Link
             href="/chat"
-            className="inline-flex items-center gap-2 text-[14px] font-medium text-ink-secondary hover:text-ink transition-colors"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-hairline bg-surface px-4 text-[14px] font-medium text-ink shadow-(--shadow-subtle) transition-[background-color,transform] duration-150 hover:bg-raised active:scale-[0.98] sm:h-10"
           >
-            <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+            <ArrowLeft className="h-4 w-4" strokeWidth={1.75} />
             <span>Back to Workspace</span>
           </Link>
         </div>
