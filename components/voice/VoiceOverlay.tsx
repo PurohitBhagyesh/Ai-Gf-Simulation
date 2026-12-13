@@ -67,6 +67,9 @@ export function VoiceOverlay({
   const [speed, setSpeed] = React.useState(settings.speechSpeed);
   const [userSubtitle, setUserSubtitle] = React.useState("");
   const [assistantSubtitle, setAssistantSubtitle] = React.useState("");
+  const [transcriptTurns, setTranscriptTurns] = React.useState<
+    Array<{ id: string; role: "user" | "assistant"; text: string }>
+  >([]);
   const [notice, setNotice] = React.useState<string | null>(null);
   const [typedFallback, setTypedFallback] = React.useState("");
   const [elapsedSeconds, setElapsedSeconds] = React.useState(0);
@@ -76,6 +79,8 @@ export function VoiceOverlay({
   const stopDictationRef = React.useRef<(() => void) | null>(null);
   const startTimeRef = React.useRef<number>(0);
   const mountedRef = React.useRef(true);
+  const subtitleBoxRef = React.useRef<HTMLDivElement | null>(null);
+  const subtitleAtBottomRef = React.useRef(true);
 
   const preset =
     VOICE_PRESETS.find((v) => v.id === character.voicePreference) ??
@@ -356,19 +361,42 @@ export function VoiceOverlay({
           );
           if (!mountedRef.current) return;
 
+          const appendTranscriptChunk = (
+            role: "user" | "assistant",
+            chunk: string
+          ) => {
+            if (!mountedRef.current || !chunk) return;
+            setTranscriptTurns((prev) => {
+              const last = prev[prev.length - 1];
+              if (last && last.role === role) {
+                const needsSpace =
+                  last.text.length > 0 &&
+                  !last.text.endsWith(" ") &&
+                  !chunk.startsWith(" ") &&
+                  !/^[.,!?;:'"’)\]-]/.test(chunk);
+                const merged = `${last.text}${needsSpace ? " " : ""}${chunk}`;
+                return [...prev.slice(0, -1), { ...last, text: merged }];
+              }
+              return [
+                ...prev.slice(-19),
+                {
+                  id: `${role}-${Date.now()}-${prev.length}`,
+                  role,
+                  text: chunk.trimStart(),
+                },
+              ];
+            });
+          };
+
           const live = new GeminiLiveVoiceSession({
             onStatusChange: (next) => {
               if (mountedRef.current) setStatus(next);
             },
             onUserTranscript: (chunk) => {
-              if (mountedRef.current) {
-                setUserSubtitle((prev) => `${prev} ${chunk}`.trim());
-              }
+              appendTranscriptChunk("user", chunk);
             },
             onAssistantTranscript: (chunk) => {
-              if (mountedRef.current) {
-                setAssistantSubtitle((prev) => `${prev} ${chunk}`.trim());
-              }
+              appendTranscriptChunk("assistant", chunk);
             },
             onError: (msg) => {
               if (mountedRef.current) {
@@ -462,6 +490,14 @@ export function VoiceOverlay({
     onClose();
   };
 
+  const latestTurnText = transcriptTurns[transcriptTurns.length - 1]?.text ?? "";
+
+  React.useEffect(() => {
+    const el = subtitleBoxRef.current;
+    if (!el || !subtitleAtBottomRef.current) return;
+    el.scrollTop = el.scrollHeight;
+  }, [transcriptTurns.length, latestTurnText, userSubtitle, assistantSubtitle]);
+
   if (!open) return null;
 
   const formatTimer = (secs: number) => {
@@ -475,10 +511,10 @@ export function VoiceOverlay({
       role="dialog"
       aria-modal="true"
       aria-label={`Voice conversation with ${character.name}`}
-      className="fixed inset-0 z-50 flex flex-col justify-between bg-page px-5 py-6 text-ink sm:px-8"
+      className="fixed inset-0 z-50 flex h-dvh flex-col justify-between overflow-y-auto bg-page px-5 py-5 text-ink sm:px-8"
     >
       {/* Top status bar */}
-      <div className="mx-auto flex w-full max-w-3xl items-center justify-between">
+      <div className="mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between">
         <div>
           <p className="text-[15px] font-medium text-ink">{character.name}</p>
           <p className="text-[12px] text-ink-muted">
@@ -497,8 +533,8 @@ export function VoiceOverlay({
       </div>
 
       {/* Central presence orb, avatar, waveform, and live subtitles */}
-      <div className="mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center py-6 text-center">
-        <div className="relative flex items-center justify-center">
+      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center py-4 text-center">
+        <div className="relative flex shrink-0 items-center justify-center">
           <motion.div
             animate={
               status === "speaking"
@@ -512,7 +548,7 @@ export function VoiceOverlay({
               repeat: Infinity,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`flex h-36 w-36 items-center justify-center rounded-full border-2 ${
+            className={`flex h-28 w-28 items-center justify-center rounded-full border-2 sm:h-32 sm:w-32 ${
               status === "speaking"
                 ? "border-salmon bg-salmon/15"
                 : status === "thinking"
@@ -530,26 +566,57 @@ export function VoiceOverlay({
 
         <p
           aria-live="polite"
-          className="mt-5 text-[14px] font-medium text-teal dark:text-salmon"
+          className="mt-4 shrink-0 text-[14px] font-medium text-teal dark:text-salmon"
         >
           {STATUS_LABELS[status]}
         </p>
 
-        <div className="mt-4 w-full flex justify-center">
+        <div className="mt-3 flex w-full shrink-0 justify-center">
           <AudioWaveform status={status} analyser={analyserNode} />
         </div>
 
-        <div className="mt-6 min-h-24 w-full max-w-xl space-y-2 rounded-2xl border border-hairline bg-surface p-4 text-left">
-          {userSubtitle ? (
-            <p className="text-[13px] text-ink-muted">
-              <span className="font-medium text-ink-secondary">You:</span>{" "}
-              {userSubtitle}
-            </p>
-          ) : null}
-          <p className="text-[15px] leading-relaxed text-ink">
-            {assistantSubtitle ||
-              `Speak naturally to begin talking with ${character.name}.`}
-          </p>
+        <div
+          ref={subtitleBoxRef}
+          onScroll={() => {
+            const el = subtitleBoxRef.current;
+            if (!el) return;
+            subtitleAtBottomRef.current =
+              el.scrollHeight - el.scrollTop - el.clientHeight <= 24;
+          }}
+          tabIndex={0}
+          aria-label="Live conversation subtitles"
+          className="mt-4 max-h-44 min-h-24 w-full max-w-xl overflow-y-auto space-y-2.5 rounded-2xl border border-hairline bg-surface p-4 text-left sm:max-h-56"
+        >
+          {transcriptTurns.length > 0 ? (
+            transcriptTurns.map((turn) => (
+              <p
+                key={turn.id}
+                className={
+                  turn.role === "user"
+                    ? "text-[13px] leading-relaxed text-ink-muted"
+                    : "text-[15px] leading-relaxed text-ink"
+                }
+              >
+                {turn.role === "user" ? (
+                  <span className="font-medium text-ink-secondary">You: </span>
+                ) : null}
+                {turn.text}
+              </p>
+            ))
+          ) : (
+            <>
+              {userSubtitle ? (
+                <p className="text-[13px] text-ink-muted">
+                  <span className="font-medium text-ink-secondary">You:</span>{" "}
+                  {userSubtitle}
+                </p>
+              ) : null}
+              <p className="text-[15px] leading-relaxed text-ink">
+                {assistantSubtitle ||
+                  `Speak naturally to begin talking with ${character.name}.`}
+              </p>
+            </>
+          )}
           {notice ? (
             <p className="border-t border-hairline pt-2 text-[12px] text-ink-muted">
               {notice}
@@ -585,7 +652,7 @@ export function VoiceOverlay({
       </div>
 
       {/* Bottom controls */}
-      <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 border-t border-hairline pt-4 pb-safe">
+      <div className="mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-3 border-t border-hairline pt-4 pb-safe">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface px-3.5 py-2 text-[13px] text-ink-secondary">
             <span>Volume</span>
