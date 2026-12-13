@@ -15,6 +15,7 @@ import { useThemeSettings } from "@/components/layout/ThemeProvider";
 import { Button } from "@/components/ui/Button";
 import { AudioWaveform } from "@/components/voice/AudioWaveform";
 import { VOICE_PRESETS } from "@/config/constants";
+import { getPersonalityMeta } from "@/config/characters";
 import type {
   GeminiLiveVoiceSession,
   LiveVoiceStatus,
@@ -255,6 +256,43 @@ export function VoiceOverlay({
     [character, muted, onQuotaUpdate, speakerEnabled, speed, volume]
   );
 
+  const fallbackGreetingSpokenRef = React.useRef(false);
+
+  const speakInitialFallbackGreeting = React.useCallback(() => {
+    if (fallbackGreetingSpokenRef.current || !mountedRef.current) return;
+    fallbackGreetingSpokenRef.current = true;
+    const greeting = getPersonalityMeta(character.personality).previewSample;
+    setAssistantSubtitle(greeting);
+    if (speakerEnabled) {
+      setStatus("speaking");
+      speakText({
+        text: greeting,
+        voicePreset: character.voicePreference,
+        language: character.language,
+        volume,
+        speed,
+        onEnd: () => {
+          if (mountedRef.current) {
+            setStatus(muted ? "muted" : "listening");
+          }
+        },
+        onError: () => {
+          if (mountedRef.current) {
+            setStatus(muted ? "muted" : "listening");
+          }
+        },
+      });
+    }
+  }, [
+    character.language,
+    character.personality,
+    character.voicePreference,
+    muted,
+    speakerEnabled,
+    speed,
+    volume,
+  ]);
+
   const startWebSpeechFallback = React.useCallback(
     (reason?: string) => {
       if (!mountedRef.current) return;
@@ -269,11 +307,13 @@ export function VoiceOverlay({
             ? `${reason} Type below and ${character.name} will speak back using browser speech.`
             : `Live microphone recognition is unavailable in this browser. Type below and ${character.name} will reply aloud.`
         );
+        speakInitialFallbackGreeting();
         return;
       }
 
       setEngineMode("web-speech");
       setStatus(muted ? "muted" : "listening");
+      speakInitialFallbackGreeting();
 
       if (muted) return;
 
@@ -300,7 +340,7 @@ export function VoiceOverlay({
         setEngineMode("text-voice");
       }
     },
-    [character.language, character.name, muted, sendFallbackTurn]
+    [character.language, character.name, muted, sendFallbackTurn, speakInitialFallbackGreeting]
   );
 
   React.useEffect(() => {
@@ -441,6 +481,9 @@ export function VoiceOverlay({
             liveSessionRef.current = live;
             setAnalyserNode(live.getAnalyser());
             setEngineMode("gemini-live");
+            live.sendOpeningPrompt(
+              `You just picked up a live voice call. Speak first and greet the user warmly in 1-2 short natural sentences as ${character.name}.`
+            );
           } catch {
             live.close();
             startWebSpeechFallback(
@@ -529,13 +572,13 @@ export function VoiceOverlay({
       role="dialog"
       aria-modal="true"
       aria-label={`Voice conversation with ${character.name}`}
-      className="fixed inset-0 z-50 flex h-dvh flex-col justify-between overflow-y-auto bg-page px-5 py-5 text-ink sm:px-8"
+      className="fixed inset-0 z-50 flex h-dvh flex-col justify-between overflow-y-auto bg-page px-4 pt-safe pb-safe text-ink sm:px-8 sm:py-6"
     >
       {/* Top status bar */}
-      <div className="mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between">
-        <div>
-          <p className="text-[15px] font-medium text-ink">{character.name}</p>
-          <p className="text-[12px] text-ink-muted">
+      <div className="mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between py-1">
+        <div className="min-w-0 pr-3">
+          <p className="truncate text-[15px] font-medium text-ink">{character.name}</p>
+          <p className="truncate text-[12px] text-ink-muted">
             {engineMode === "gemini-live"
               ? "Gemini Live Audio"
               : engineMode === "web-speech"
@@ -545,13 +588,13 @@ export function VoiceOverlay({
                   : "Initializing"} · {preset.label} voice
           </p>
         </div>
-        <span className="font-mono text-[13px] tabular-nums text-ink-secondary">
+        <span className="shrink-0 font-mono text-[13px] tabular-nums text-ink-secondary">
           {formatTimer(elapsedSeconds)}
         </span>
       </div>
 
       {/* Central presence orb, avatar, waveform, and live subtitles */}
-      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center py-4 text-center">
+      <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col items-center justify-center py-3 text-center sm:py-4">
         <div className="relative flex shrink-0 items-center justify-center">
           <motion.div
             animate={
@@ -566,7 +609,7 @@ export function VoiceOverlay({
               repeat: Infinity,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className={`flex h-28 w-28 items-center justify-center rounded-full border-2 sm:h-32 sm:w-32 ${
+            className={`flex h-24 w-24 items-center justify-center rounded-full border-2 sm:h-32 sm:w-32 ${
               status === "speaking"
                 ? "border-salmon bg-salmon/15"
                 : status === "thinking"
@@ -577,19 +620,20 @@ export function VoiceOverlay({
             <CharacterAvatar
               avatar={character.avatar}
               name={character.name}
-              size="xl"
+              size="lg"
+              className="sm:h-20 sm:w-20 sm:text-[24px]"
             />
           </motion.div>
         </div>
 
         <p
           aria-live="polite"
-          className="mt-4 shrink-0 text-[14px] font-medium text-teal dark:text-salmon"
+          className="mt-3 shrink-0 text-[14px] font-medium text-teal dark:text-salmon sm:mt-4"
         >
           {STATUS_LABELS[status]}
         </p>
 
-        <div className="mt-3 flex w-full shrink-0 justify-center">
+        <div className="mt-2 flex w-full shrink-0 justify-center sm:mt-3">
           <AudioWaveform status={status} analyser={analyserNode} />
         </div>
 
@@ -603,7 +647,7 @@ export function VoiceOverlay({
           }}
           tabIndex={0}
           aria-label="Live conversation subtitles"
-          className="mt-4 max-h-44 min-h-24 w-full max-w-xl overflow-y-auto space-y-2.5 rounded-2xl border border-hairline bg-surface p-4 text-left sm:max-h-56"
+          className="mt-3 max-h-40 min-h-20 w-full max-w-xl overflow-y-auto space-y-2 rounded-2xl border border-hairline bg-surface p-3.5 text-left sm:mt-4 sm:max-h-56 sm:min-h-24 sm:p-4"
         >
           {transcriptTurns.length > 0 ? (
             transcriptTurns.map((turn) => (
@@ -612,7 +656,7 @@ export function VoiceOverlay({
                 className={
                   turn.role === "user"
                     ? "text-[13px] leading-relaxed text-ink-muted"
-                    : "text-[15px] leading-relaxed text-ink"
+                    : "text-[14px] leading-relaxed text-ink sm:text-[15px]"
                 }
               >
                 {turn.role === "user" ? (
@@ -629,9 +673,9 @@ export function VoiceOverlay({
                   {userSubtitle}
                 </p>
               ) : null}
-              <p className="text-[15px] leading-relaxed text-ink">
+              <p className="text-[14px] leading-relaxed text-ink sm:text-[15px]">
                 {assistantSubtitle ||
-                  `Speak naturally to begin talking with ${character.name}.`}
+                  `${character.name} is picking up the call...`}
               </p>
             </>
           )}
@@ -651,7 +695,7 @@ export function VoiceOverlay({
               setTypedFallback("");
               void sendFallbackTurn(msg);
             }}
-            className="mt-4 flex w-full max-w-xl gap-2"
+            className="mt-3 flex w-full max-w-xl gap-2 sm:mt-4"
           >
             <input
               type="text"
@@ -659,20 +703,20 @@ export function VoiceOverlay({
               onChange={(e) => setTypedFallback(e.target.value)}
               placeholder={`Message ${character.name} in voice mode`}
               aria-label="Message in voice fallback mode"
-              className="h-10 flex-1 rounded-lg border border-hairline-strong bg-surface px-3 text-[14px] text-ink focus:outline-none"
+              className="h-10 flex-1 rounded-lg border border-hairline-strong bg-surface px-3 text-[16px] text-ink focus:outline-none sm:text-[14px]"
             />
-            <Button type="submit" variant="primary" className="h-10">
+            <Button type="submit" variant="primary" className="h-10 shrink-0">
               <Send className="h-4 w-4" strokeWidth={1.5} />
-              <span>Send</span>
+              <span className="hidden sm:inline">Send</span>
             </Button>
           </form>
         ) : null}
       </div>
 
       {/* Bottom controls */}
-      <div className="mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-3 border-t border-hairline pt-4 pb-safe">
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface px-3.5 py-2 text-[13px] text-ink-secondary">
+      <div className="mx-auto flex w-full max-w-2xl shrink-0 flex-col gap-2.5 border-t border-hairline pt-3 sm:gap-3 sm:pt-4">
+        <div className="grid grid-cols-2 gap-2 sm:gap-3">
+          <label className="flex flex-col gap-1 rounded-xl border border-hairline bg-surface px-3 py-2 text-[12px] text-ink-secondary sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:text-[13px]">
             <span>Volume</span>
             <input
               type="range"
@@ -681,10 +725,10 @@ export function VoiceOverlay({
               step={0.05}
               value={volume}
               onChange={(e) => handleVolumeChange(Number.parseFloat(e.target.value))}
-              className="w-32 accent-teal dark:accent-salmon"
+              className="w-full accent-teal dark:accent-salmon sm:w-32"
             />
           </label>
-          <label className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface px-3.5 py-2 text-[13px] text-ink-secondary">
+          <label className="flex flex-col gap-1 rounded-xl border border-hairline bg-surface px-3 py-2 text-[12px] text-ink-secondary sm:flex-row sm:items-center sm:justify-between sm:px-3.5 sm:text-[13px]">
             <span>
               Speed{" "}
               <span className="font-mono tabular-nums text-ink">
@@ -698,27 +742,27 @@ export function VoiceOverlay({
               step={0.05}
               value={speed}
               onChange={(e) => handleSpeedChange(Number.parseFloat(e.target.value))}
-              className="w-32 accent-teal dark:accent-salmon"
+              className="w-full accent-teal dark:accent-salmon sm:w-32"
             />
           </label>
         </div>
 
-        <div className="flex items-center justify-center gap-3">
+        <div className="grid grid-cols-3 gap-2 sm:flex sm:items-center sm:justify-center sm:gap-3">
           <Button
             variant={muted ? "accent" : "secondary"}
             size="lg"
             onClick={handleToggleMute}
             aria-label={muted ? "Unmute microphone" : "Mute microphone"}
-            className="min-w-28"
+            className="w-full px-2 sm:w-auto sm:min-w-28 sm:px-5"
           >
             {muted ? (
               <>
-                <MicOff className="h-4 w-4" strokeWidth={1.5} />
+                <MicOff className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>Muted</span>
               </>
             ) : (
               <>
-                <Mic className="h-4 w-4" strokeWidth={1.5} />
+                <Mic className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>Mute</span>
               </>
             )}
@@ -729,16 +773,16 @@ export function VoiceOverlay({
             size="lg"
             onClick={handleToggleSpeaker}
             aria-label={speakerEnabled ? "Mute speaker" : "Unmute speaker"}
-            className="min-w-28"
+            className="w-full px-2 sm:w-auto sm:min-w-28 sm:px-5"
           >
             {speakerEnabled ? (
               <>
-                <Volume2 className="h-4 w-4" strokeWidth={1.5} />
+                <Volume2 className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>Speaker</span>
               </>
             ) : (
               <>
-                <VolumeX className="h-4 w-4" strokeWidth={1.5} />
+                <VolumeX className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 <span>Muted</span>
               </>
             )}
@@ -749,9 +793,9 @@ export function VoiceOverlay({
             size="lg"
             onClick={handleEndSession}
             aria-label="End voice conversation"
-            className="min-w-32"
+            className="w-full px-2 sm:w-auto sm:min-w-32 sm:px-5"
           >
-            <PhoneOff className="h-4 w-4" strokeWidth={1.5} />
+            <PhoneOff className="h-4 w-4 shrink-0" strokeWidth={1.5} />
             <span>End</span>
           </Button>
         </div>

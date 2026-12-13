@@ -299,6 +299,19 @@ export class GeminiLiveVoiceSession {
     processor.connect(this.inputCtx.destination);
   }
 
+  sendOpeningPrompt(promptText: string): void {
+    if (this.closed || !this.session) return;
+    try {
+      this.callbacks.onStatusChange("thinking");
+      this.session.sendClientContent({
+        turns: [{ role: "user", parts: [{ text: promptText }] }],
+        turnComplete: true,
+      });
+    } catch {
+      // Ignore transient send error
+    }
+  }
+
   close(): void {
     if (this.closed) return;
     this.closed = true;

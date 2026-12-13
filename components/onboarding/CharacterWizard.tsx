@@ -339,7 +339,7 @@ export function CharacterWizard() {
                       autoFocus
                       aria-invalid={Boolean(nameError)}
                       aria-describedby={nameError ? "character-name-error" : undefined}
-                      className="h-11 w-full rounded-lg border border-hairline-strong bg-page px-3.5 text-[15px] text-ink placeholder:text-ink-muted focus:border-teal dark:focus:border-salmon focus:outline-none"
+                      className="h-11 w-full rounded-lg border border-hairline-strong bg-page px-3.5 text-[16px] text-ink placeholder:text-ink-muted focus:border-teal dark:focus:border-salmon focus:outline-none sm:text-[15px]"
                     />
                   </div>
                   <div className="mt-2 flex items-center justify-between text-[12px]">

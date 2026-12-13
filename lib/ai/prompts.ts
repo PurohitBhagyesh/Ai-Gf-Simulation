@@ -65,7 +65,7 @@ export function buildCharacterSystemInstruction(input: PromptBuildInput): string
       : "";
 
   const voiceSection = input.voiceMode
-    ? `\n\n[Spoken Voice Style]\nYou are speaking aloud on a live voice call. Use natural spoken phrasing with no markdown, asterisks, bullet points, or stage directions. Keep turns concise and fluid. If microphone audio contains garbled words or stray foreign syllables, reply naturally to the clear intent in ${safeLanguage} without mentioning transcription errors or language rules.`
+    ? `\n\n[Spoken Voice Style]\nYou are speaking aloud on a live voice call. Speak with a warm, sweet, bright, natural young-woman cadence—expressive, affectionate, and conversational like a real phone call. Use natural spoken phrasing with no markdown, asterisks, bullet points, or stage directions. Keep turns concise and fluid. If microphone audio contains garbled words or stray foreign syllables, reply naturally to the clear intent in ${safeLanguage} without mentioning transcription errors or language rules.`
     : "";
 
   return `[Persona]

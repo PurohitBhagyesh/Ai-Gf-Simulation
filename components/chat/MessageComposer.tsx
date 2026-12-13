@@ -159,7 +159,7 @@ export function MessageComposer({
             disabled={disabled && !isStreaming}
             aria-label={`Message ${characterName}`}
             placeholder={`Write to ${characterName}`}
-            className="max-h-42 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-[15px] leading-snug text-ink placeholder:text-ink-muted focus:outline-none disabled:opacity-55"
+            className="max-h-42 min-h-9 flex-1 resize-none bg-transparent py-1.5 text-[16px] leading-snug text-ink placeholder:text-ink-muted focus:outline-none disabled:opacity-55 sm:text-[15px]"
           />
 
           {isStreaming ? (
@@ -168,7 +168,7 @@ export function MessageComposer({
               onClick={onStop}
               aria-label="Stop generation"
               title="Stop generation"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-raised text-ink hover:bg-hairline-strong transition-colors cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-raised text-ink hover:bg-hairline-strong transition-colors cursor-pointer sm:h-9 sm:w-9"
             >
               <Square className="h-3.5 w-3.5 fill-current" strokeWidth={1.5} />
             </button>
@@ -179,7 +179,7 @@ export function MessageComposer({
               disabled={!text.trim() || disabled}
               aria-label="Send message"
               title="Send message"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal text-teal-fg transition-colors hover:bg-teal-hover dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover disabled:opacity-40 cursor-pointer"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal text-teal-fg transition-colors hover:bg-teal-hover dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover disabled:opacity-40 cursor-pointer sm:h-9 sm:w-9"
             >
               <ArrowUp className="h-4 w-4" strokeWidth={1.75} />
             </button>
@@ -187,8 +187,8 @@ export function MessageComposer({
         </div>
 
         <div className="mt-1.5 flex items-center justify-between px-1 text-[11px] text-ink-muted">
-          <span>Enter to send · Shift + Enter for new line</span>
-          <span className="font-mono tabular-nums">
+          <span className="hidden sm:inline">Enter to send · Shift + Enter for new line</span>
+          <span className="ml-auto font-mono tabular-nums">
             {text.length} / {MAX_MESSAGE_INPUT_LENGTH}
           </span>
         </div>

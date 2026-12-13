@@ -272,7 +272,7 @@ export function ChatHeader({
               placeholder="Search messages in this conversation"
               aria-label="Search conversation"
               autoFocus
-              className="h-8 flex-1 bg-transparent text-[14px] text-ink placeholder:text-ink-muted focus:outline-none"
+              className="h-8 flex-1 bg-transparent text-[16px] text-ink placeholder:text-ink-muted focus:outline-none sm:text-[14px]"
             />
             {searchQuery ? (
               <button
