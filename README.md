@@ -177,3 +177,9 @@ npm run start      # Serve production build locally
 - **Repository**: [https://github.com/PurohitBhagyesh/Ai-Gf-Simulation](https://github.com/PurohitBhagyesh/Ai-Gf-Simulation)
 - **Portfolio**: [https://purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li)
 - **Design Reference**: UI craft principles informed by [Unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+## License & Community
+
+- Licensed under the [MIT License](LICENSE).
+- Contributions are welcome — please review [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+- To report a security issue privately, see [SECURITY.md](SECURITY.md).
