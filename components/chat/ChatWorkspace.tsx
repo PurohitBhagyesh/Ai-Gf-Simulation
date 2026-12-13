@@ -274,22 +274,22 @@ export function ChatWorkspace() {
 
   if (characters.length === 0) {
     return (
-      <div className="relative flex h-dvh bg-page">
-        <SketchBackdrop variant="ambient" />
-        <div className="relative z-10 flex flex-1">
-          <Sidebar
-            items={items}
-            activeCharacterId={null}
-            onSelectCharacter={handleSelectCharacter}
-            collapsed={sidebarCollapsed}
-            onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-            mobileOpen={mobileOpen}
-            onCloseMobile={() => setMobileOpen(false)}
-          />
-          <main
-            id="main-content"
-            className="flex flex-1 flex-col items-center justify-center px-6 text-center"
-          >
+      <div className="flex h-dvh w-full overflow-hidden bg-page">
+        <Sidebar
+          items={items}
+          activeCharacterId={null}
+          onSelectCharacter={handleSelectCharacter}
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+          mobileOpen={mobileOpen}
+          onCloseMobile={() => setMobileOpen(false)}
+        />
+        <main
+          id="main-content"
+          className="relative flex min-w-0 flex-1 flex-col items-center justify-center px-6 text-center"
+        >
+          <SketchBackdrop variant="workspace" />
+          <div className="relative z-10 flex flex-col items-center">
             <h1 className="font-serif text-[32px] font-normal text-ink">
               Create your first character
             </h1>
@@ -308,30 +308,28 @@ export function ChatWorkspace() {
                 </Button>
               </Link>
             </div>
-          </main>
-        </div>
+          </div>
+        </main>
       </div>
     );
   }
 
   return (
-    <div className="relative flex h-dvh w-full overflow-hidden bg-page">
-      <SketchBackdrop variant="ambient" />
-      <div className="relative z-10 flex h-full w-full overflow-hidden">
-        <Sidebar
-          items={items}
-          activeCharacterId={activeCharacter?.id ?? null}
-          onSelectCharacter={handleSelectCharacter}
-          collapsed={sidebarCollapsed}
-          onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
-          mobileOpen={mobileOpen}
-          onCloseMobile={() => setMobileOpen(false)}
-        />
+    <div className="flex h-dvh w-full overflow-hidden bg-page">
+      <Sidebar
+        items={items}
+        activeCharacterId={activeCharacter?.id ?? null}
+        onSelectCharacter={handleSelectCharacter}
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
+      />
 
-        <main
-          id="main-content"
-          className="relative flex min-w-0 flex-1 flex-col"
-        >
+      <main
+        id="main-content"
+        className="relative flex min-w-0 flex-1 flex-col bg-page"
+      >
         <OfflineBanner />
 
         {activeCharacter ? (
@@ -369,12 +367,14 @@ export function ChatWorkspace() {
               onSearchChange={setSearchQuery}
             />
 
-            <div
-              ref={scrollContainerRef}
-              onScroll={handleScroll}
-              className="relative flex-1 overflow-y-auto px-4 py-6 sm:px-6"
-            >
-              <div className="mx-auto max-w-3xl space-y-5">
+            <div className="relative flex min-h-0 flex-1 flex-col">
+              <SketchBackdrop variant="workspace" />
+              <div
+                ref={scrollContainerRef}
+                onScroll={handleScroll}
+                className="relative z-10 flex-1 overflow-y-auto px-4 py-6 sm:px-6"
+              >
+                <div className="mx-auto max-w-3xl space-y-5">
                 {messages.length === 0 ? (
                   <ConversationStarters
                     character={activeCharacter}
@@ -429,6 +429,7 @@ export function ChatWorkspace() {
                   </button>
                 </div>
               ) : null}
+              </div>
             </div>
 
             <MessageComposer
@@ -504,8 +505,7 @@ export function ChatWorkspace() {
             </Dialog>
           </>
         ) : null}
-        </main>
-      </div>
+      </main>
     </div>
   );
 }

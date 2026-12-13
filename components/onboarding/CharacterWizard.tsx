@@ -248,7 +248,7 @@ export function CharacterWizard() {
         id="main-content"
         className="relative flex min-h-dvh items-center justify-center bg-page px-6 py-12"
       >
-        <SketchBackdrop variant="ambient" />
+        <SketchBackdrop variant="page" />
         <div className="relative z-10 w-full max-w-md rounded-2xl border border-hairline bg-surface p-6 text-center">
           <h1 className="font-serif text-[28px] font-normal text-ink">
             Character limit reached
@@ -271,7 +271,7 @@ export function CharacterWizard() {
       id="main-content"
       className="relative min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12"
     >
-      <SketchBackdrop variant="ambient" />
+      <SketchBackdrop variant="page" />
       <div className="relative z-10 mx-auto w-full max-w-3xl">
         <div className="mb-8 flex items-center justify-between gap-4">
           <Link

@@ -182,7 +182,7 @@ export function SettingsView() {
 
   return (
     <main id="main-content" className="relative min-h-dvh bg-page px-4 py-8 sm:px-6 md:py-12">
-      <SketchBackdrop variant="ambient" />
+      <SketchBackdrop variant="page" />
       <div className="relative z-10 mx-auto max-w-3xl space-y-8">
         <div className="flex items-center justify-between gap-4">
           <Link

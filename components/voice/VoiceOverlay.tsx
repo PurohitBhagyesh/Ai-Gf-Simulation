@@ -575,7 +575,7 @@ export function VoiceOverlay({
       aria-label={`Voice conversation with ${character.name}`}
       className="fixed inset-0 z-50 flex h-dvh flex-col justify-between overflow-y-auto bg-page px-4 pt-safe pb-safe text-ink sm:px-8 sm:py-6"
     >
-      <SketchBackdrop variant="ambient" />
+      <SketchBackdrop variant="workspace" />
 
       {/* Top status bar */}
       <div className="relative z-10 mx-auto flex w-full max-w-3xl shrink-0 items-center justify-between py-1">

@@ -135,8 +135,8 @@ export function Sidebar({
             title="Maximum 3 characters reached. Delete one to create a replacement."
             className="w-full justify-start"
           >
-            <Plus className="h-4 w-4" strokeWidth={1.5} />
-            <span>New Character (Limit reached)</span>
+            <Plus className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+            <span className="truncate">Character limit reached</span>
           </Button>
         )}
 
@@ -294,7 +294,7 @@ export function Sidebar({
           />
           <aside
             aria-label="Mobile navigation drawer"
-            className="relative z-10 h-full w-[290px] max-w-[85vw] border-r border-hairline bg-sidebar"
+            className="relative z-10 h-dvh w-[290px] max-w-[85vw] border-r border-hairline bg-sidebar"
           >
             {sidebarBody(true)}
           </aside>

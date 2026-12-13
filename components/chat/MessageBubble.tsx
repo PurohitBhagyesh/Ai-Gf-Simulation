@@ -84,7 +84,7 @@ export function MessageBubble({
       ) : null}
 
       <div
-        className={`flex max-w-[90%] flex-col sm:max-w-[78%] ${
+        className={`flex min-w-0 max-w-[90%] flex-col sm:max-w-[78%] ${
           isUser ? "items-end" : "items-start"
         }`}
       >
