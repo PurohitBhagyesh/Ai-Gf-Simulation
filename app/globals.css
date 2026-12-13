@@ -148,3 +148,16 @@ body {
 .pt-safe {
   padding-top: max(12px, env(safe-area-inset-top));
 }
+
+@keyframes typing-dot {
+  0%, 80%, 100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.typing-dot {
+  animation: typing-dot 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}

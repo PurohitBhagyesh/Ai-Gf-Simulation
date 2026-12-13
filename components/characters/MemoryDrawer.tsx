@@ -285,7 +285,7 @@ export function MemoryDrawer({ character, open, onClose }: MemoryDrawerProps) {
                           <p className="text-[13px] leading-snug text-ink">
                             {mem.content}
                           </p>
-                          <div className="mt-1 flex items-center gap-2 text-[11px] text-ink-muted">
+                          <div className="mt-1 flex items-center gap-2 text-[12px] text-ink-muted">
                             <span>{CATEGORY_LABELS[mem.category]}</span>
                             <span>·</span>
                             <span>

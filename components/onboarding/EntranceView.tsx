@@ -72,12 +72,12 @@ export function EntranceView() {
             type="button"
             onClick={handleEnter}
             disabled={entering}
-            className="group inline-flex h-13 min-w-[210px] items-center justify-center gap-3 rounded-xl border border-hairline bg-teal px-8 text-[15px] font-medium text-teal-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-teal-hover dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover active:scale-[0.97] disabled:opacity-65 cursor-pointer sm:min-w-0"
+            className="group inline-flex h-12 min-w-[200px] items-center justify-center gap-3 rounded-lg border border-hairline bg-teal px-7 text-[15px] font-medium text-teal-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-teal-hover dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover active:scale-[0.97] disabled:opacity-65 cursor-pointer sm:min-w-0"
           >
             <span>{entering ? "Entering" : "Enter"}</span>
             <ArrowRight
               className="h-4 w-4 transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
-              strokeWidth={1.75}
+              strokeWidth={1.5}
               aria-hidden="true"
             />
           </button>

@@ -82,14 +82,14 @@ export function ChatHeader({
   return (
     <header className="border-b border-hairline bg-page">
       <div className="flex min-h-14 items-center justify-between gap-2 px-3 py-2 sm:px-5">
-        <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onToggleMobileDrawer}
             aria-label="Open character drawer"
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-hairline bg-surface text-ink shadow-(--shadow-subtle) hover:bg-raised active:scale-[0.97] transition-[background-color,transform] lg:hidden cursor-pointer"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-(--shadow-subtle) hover:bg-raised active:scale-[0.98] transition-[background-color,transform] lg:hidden cursor-pointer"
           >
-            <Menu className="h-4 w-4" strokeWidth={1.75} />
+            <Menu className="h-4 w-4" strokeWidth={1.5} />
           </button>
 
           {sidebarCollapsed ? (
@@ -109,24 +109,19 @@ export function ChatHeader({
             size="sm"
           />
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <h1 className="truncate text-[15px] font-semibold text-ink">
-                {character.name}
-              </h1>
-              <span className="hidden rounded border border-hairline px-1.5 py-0.5 text-[11px] text-ink-muted sm:inline-block">
-                Fictional AI
-              </span>
-            </div>
-            <p className="truncate text-[12px] text-ink-muted">
-              {partner.label} · {personality.label}
+            <h1 className="truncate text-[15px] font-semibold leading-tight text-ink">
+              {character.name}
+            </h1>
+            <p className="truncate text-[12px] leading-4 text-ink-muted">
+              {partner.label} · {personality.label} · Fictional AI
             </p>
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <span
             title="Remaining daily AI requests across all characters"
-            className="hidden rounded-lg border border-hairline bg-surface px-2.5 py-1 font-mono text-[12px] tabular-nums text-ink-secondary sm:inline-block"
+            className="hidden font-mono text-[12px] tabular-nums text-ink-muted sm:inline-block"
           >
             {quota.remaining} / {quota.limit} left
           </span>
@@ -137,7 +132,7 @@ export function ChatHeader({
             onClick={onToggleSearch}
             aria-label={searchOpen ? "Close conversation search" : "Search conversation"}
             aria-expanded={searchOpen}
-            className="h-10 w-10 rounded-xl p-0 sm:h-9 sm:w-auto sm:px-2.5"
+            className="h-10 w-10 rounded-lg p-0 sm:h-9 sm:w-9"
           >
             <Search className="h-4 w-4" strokeWidth={1.5} />
           </Button>
@@ -146,9 +141,9 @@ export function ChatHeader({
             variant="primary"
             size="sm"
             onClick={onOpenVoice}
-            className="h-10 rounded-xl px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover sm:h-9"
+            className="h-10 rounded-lg px-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] dark:bg-salmon dark:text-salmon-fg dark:hover:bg-salmon-hover sm:h-9"
           >
-            <AudioLines className="h-4 w-4" strokeWidth={1.75} />
+            <AudioLines className="h-4 w-4" strokeWidth={1.5} />
             <span className="hidden min-[380px]:inline">Voice</span>
           </Button>
 
@@ -160,7 +155,7 @@ export function ChatHeader({
               aria-label="Character options"
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              className="h-10 w-10 rounded-xl sm:h-9 sm:w-9"
+              className="h-10 w-10 rounded-lg sm:h-9 sm:w-9"
             >
               <MoreVertical className="h-4 w-4" strokeWidth={1.5} />
             </Button>
@@ -168,9 +163,9 @@ export function ChatHeader({
             {menuOpen ? (
               <div
                 role="menu"
-                className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-hairline bg-surface p-1.5 shadow-(--shadow-floating)"
+                className="absolute right-0 z-30 mt-2 w-56 rounded-xl border border-hairline bg-surface p-2 shadow-(--shadow-floating)"
               >
-                <div className="border-b border-hairline px-2.5 py-1.5 text-[11px] text-ink-muted sm:hidden">
+                <div className="border-b border-hairline px-2 py-2 text-[12px] text-ink-muted sm:hidden">
                   Daily requests:{" "}
                   <span className="font-mono tabular-nums text-ink">
                     {quota.remaining} / {quota.limit}

@@ -26,7 +26,7 @@ export function StepIndicator({ currentStep }: StepIndicatorProps) {
           return (
             <div
               key={item.step}
-              className={`h-1.5 rounded-full transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`h-1 rounded-sm transition-colors duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 active
                   ? "bg-teal dark:bg-salmon"
                   : completed

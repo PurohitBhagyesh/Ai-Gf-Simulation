@@ -422,9 +422,9 @@ export function ChatWorkspace() {
                     type="button"
                     onClick={scrollToBottom}
                     aria-label="Scroll to latest messages"
-                    className="pointer-events-auto inline-flex h-9 items-center gap-1.5 rounded-full border border-hairline-strong bg-surface px-3.5 text-[12px] font-medium text-ink shadow-(--shadow-floating) hover:bg-raised cursor-pointer"
+                    className="pointer-events-auto inline-flex h-9 items-center gap-2 rounded-lg border border-hairline-strong bg-surface px-4 text-[13px] font-medium text-ink shadow-(--shadow-floating) hover:bg-raised cursor-pointer"
                   >
-                    <ArrowDown className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <ArrowDown className="h-4 w-4" strokeWidth={1.5} />
                     <span>Latest</span>
                   </button>
                 </div>

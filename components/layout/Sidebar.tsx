@@ -91,7 +91,7 @@ export function Sidebar({
       <div className="flex h-14 items-center justify-between border-b border-hairline px-4">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-[15px] font-semibold tracking-tight text-ink"
+          className="flex items-center gap-2 text-[15px] font-semibold text-ink"
         >
           <BrandMark />
           <span className="truncate">{APP_NAME}</span>
@@ -171,7 +171,7 @@ export function Sidebar({
                       if (isMobile) onCloseMobile();
                     }}
                     aria-current={active ? "page" : undefined}
-                    className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer ${
+                    className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left transition-colors cursor-pointer ${
                       active
                         ? "border-hairline-strong bg-surface text-ink"
                         : "border-transparent text-ink-secondary hover:bg-raised/70 hover:text-ink"
@@ -278,7 +278,7 @@ export function Sidebar({
       <aside
         aria-label="Character sidebar"
         className={`hidden shrink-0 border-r border-hairline lg:block ${
-          collapsed ? "lg:hidden" : "w-[288px]"
+          collapsed ? "lg:hidden" : "w-[280px]"
         }`}
       >
         {sidebarBody(false)}

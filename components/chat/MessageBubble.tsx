@@ -124,18 +124,18 @@ export function MessageBubble({
           ) : isStreamingEmpty ? (
             <div
               aria-label={`${character.name} is typing`}
-              className="flex items-center gap-1.5 py-1 text-[13px] text-ink-muted"
+              className="flex items-center gap-1 py-1 text-[13px] text-ink-muted"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-teal dark:bg-salmon animate-bounce" />
+              <span className="typing-dot h-1.5 w-1.5 rounded-full bg-teal dark:bg-salmon" />
               <span
-                className="h-1.5 w-1.5 rounded-full bg-teal dark:bg-salmon animate-bounce"
-                style={{ animationDelay: "120ms" }}
+                className="typing-dot h-1.5 w-1.5 rounded-full bg-teal dark:bg-salmon"
+                style={{ animationDelay: "180ms" }}
               />
               <span
-                className="h-1.5 w-1.5 rounded-full bg-teal dark:bg-salmon animate-bounce"
-                style={{ animationDelay: "240ms" }}
+                className="typing-dot h-1.5 w-1.5 rounded-full bg-teal dark:bg-salmon"
+                style={{ animationDelay: "360ms" }}
               />
-              <span className="ml-1.5">{character.name} is composing</span>
+              <span className="ml-2">{character.name} is composing</span>
             </div>
           ) : message.status === "error" && !message.content.trim() ? (
             <div className="space-y-2">
@@ -182,7 +182,7 @@ export function MessageBubble({
           )}
         </div>
 
-        <div className="mt-1.5 flex flex-wrap items-center gap-2 px-1 text-[11px] text-ink-muted">
+        <div className="mt-2 flex flex-wrap items-center gap-2 px-1 text-[12px] text-ink-muted">
           <time
             dateTime={new Date(message.createdAt).toISOString()}
             className="font-mono tabular-nums"
@@ -197,12 +197,12 @@ export function MessageBubble({
                 onClick={handleCopy}
                 aria-label="Copy message"
                 title="Copy"
-                className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-ink-muted hover:bg-raised hover:text-ink transition-colors cursor-pointer"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-ink-muted hover:bg-raised hover:text-ink transition-colors cursor-pointer"
               >
                 {copied ? (
-                  <Check className="h-3.5 w-3.5 text-positive" strokeWidth={1.5} />
+                  <Check className="h-4 w-4 text-positive" strokeWidth={1.5} />
                 ) : (
-                  <Copy className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <Copy className="h-4 w-4" strokeWidth={1.5} />
                 )}
               </button>
 
@@ -212,12 +212,12 @@ export function MessageBubble({
                   onClick={() => onToggleSpeak(message)}
                   aria-label={isSpeakingThis ? "Stop reading aloud" : "Read aloud"}
                   title={isSpeakingThis ? "Stop reading" : "Read aloud"}
-                  className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-ink-muted hover:bg-raised hover:text-ink transition-colors cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-ink-muted hover:bg-raised hover:text-ink transition-colors cursor-pointer"
                 >
                   {isSpeakingThis ? (
-                    <Square className="h-3 w-3 text-teal dark:text-salmon" strokeWidth={1.75} />
+                    <Square className="h-3.5 w-3.5 text-teal dark:text-salmon" strokeWidth={1.5} />
                   ) : (
-                    <Volume2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <Volume2 className="h-4 w-4" strokeWidth={1.5} />
                   )}
                 </button>
               ) : null}
@@ -232,9 +232,9 @@ export function MessageBubble({
                   }}
                   aria-label="Edit message"
                   title="Edit"
-                  className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-ink-muted hover:bg-raised hover:text-ink transition-colors disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-ink-muted hover:bg-raised hover:text-ink transition-colors disabled:opacity-40 cursor-pointer"
                 >
-                  <Pencil className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <Pencil className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               ) : null}
 
@@ -245,9 +245,9 @@ export function MessageBubble({
                   onClick={() => onRegenerate(message)}
                   aria-label="Regenerate response"
                   title="Regenerate (uses 1 daily request)"
-                  className="inline-flex h-6 items-center gap-1 rounded px-1.5 text-ink-muted hover:bg-raised hover:text-ink transition-colors disabled:opacity-40 cursor-pointer"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-ink-muted hover:bg-raised hover:text-ink transition-colors disabled:opacity-40 cursor-pointer"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <RotateCcw className="h-4 w-4" strokeWidth={1.5} />
                 </button>
               ) : null}
             </div>
