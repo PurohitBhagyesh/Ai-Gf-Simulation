@@ -115,33 +115,61 @@ export function EntranceView() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none text-teal/65 dark:text-ink/85"
       >
-        {/* Left-edge sketchy cloud cluster */}
+        {/* Left-side & bottom cloud band */}
         <SketchCloud
           filled
-          className="absolute left-3 top-[14%] w-24 sm:left-8 sm:top-[16%] sm:w-36 md:w-44"
+          className="absolute -left-2 top-[8%] w-28 sm:left-6 sm:top-[10%] sm:w-40 md:w-48"
         />
-        <SketchCloud className="hidden sm:block sm:absolute sm:left-20 sm:top-[36%] sm:w-28 md:left-28 md:w-32" />
+        <SketchCloud className="absolute left-12 top-[22%] w-20 sm:left-24 sm:top-[28%] sm:w-32 md:left-32 md:w-36" />
         <SketchCloud
           filled
-          className="absolute left-4 bottom-[16%] w-24 sm:left-10 sm:bottom-[22%] sm:w-36 md:w-40"
+          className="hidden sm:block sm:absolute sm:-left-3 sm:top-[44%] sm:w-36 md:w-44"
         />
-        <SketchCloud className="hidden md:block md:absolute md:left-32 md:bottom-[10%] md:w-28" />
-        <SketchCloud className="absolute left-[26%] bottom-4 w-20 sm:left-6 sm:bottom-6 sm:w-28" />
+        <SketchCloud
+          filled
+          className="absolute left-2 bottom-[14%] w-28 sm:left-8 sm:bottom-[18%] sm:w-40 md:w-48"
+        />
+        <SketchCloud className="absolute left-[22%] bottom-3 w-24 sm:left-28 sm:bottom-[8%] sm:w-32 md:left-40 md:w-36" />
+        <SketchCloud className="hidden sm:block sm:absolute sm:left-4 sm:bottom-3 sm:w-28" />
 
-        {/* Scattered hand-drawn hearts */}
+        {/* Right-side & upper-edge clouds */}
+        <SketchCloud
+          filled
+          className="absolute -right-3 top-[12%] w-28 sm:right-8 sm:top-[12%] sm:w-40 md:w-44"
+        />
+        <SketchCloud className="hidden md:block md:absolute md:right-28 md:top-[26%] md:w-32" />
+        <SketchCloud
+          filled
+          className="absolute -right-2 bottom-[12%] w-28 sm:right-10 sm:bottom-[14%] sm:w-40 md:w-44"
+        />
+        <SketchCloud className="hidden sm:block sm:absolute sm:right-[24%] sm:bottom-4 sm:w-32" />
+        <SketchCloud className="hidden lg:block lg:absolute lg:left-[44%] lg:top-4 lg:w-32" />
+
+        {/* Scattered hand-drawn hearts across all quadrants */}
         <SketchHeart
           withSpark
-          className="absolute left-[14%] top-8 w-8 sm:left-[26%] sm:top-[18%] sm:w-10"
+          className="absolute left-[18%] top-5 w-8 -rotate-12 sm:left-[26%] sm:top-[16%] sm:w-11"
         />
-        <SketchHeart className="absolute right-[10%] top-7 w-10 sm:right-[10%] sm:top-[10%] sm:w-12" />
-        <SketchHeart className="hidden sm:block sm:absolute sm:left-[38%] sm:top-[13%] sm:w-7" />
-        <SketchHeart className="hidden sm:block sm:absolute sm:right-[18%] sm:top-[34%] sm:w-8" />
+        <SketchHeart className="absolute left-[46%] top-6 w-7 rotate-6 sm:left-[42%] sm:top-[10%] sm:w-9" />
         <SketchHeart
           withSpark
-          className="absolute right-[8%] bottom-[20%] w-9 sm:right-[14%] sm:bottom-[22%] sm:w-11"
+          className="absolute right-[24%] top-8 w-8 rotate-12 sm:right-[28%] sm:top-[15%] sm:w-10"
         />
-        <SketchHeart className="hidden sm:block sm:absolute sm:left-[30%] sm:bottom-[24%] sm:w-8" />
-        <SketchHeart className="absolute right-[22%] bottom-8 w-7 sm:right-[30%] sm:bottom-[16%] sm:w-9" />
+        <SketchHeart className="absolute right-[8%] top-[28%] w-8 -rotate-6 sm:right-[10%] sm:top-[32%] sm:w-10" />
+        <SketchHeart className="hidden sm:block sm:absolute sm:left-[18%] sm:top-[52%] sm:w-9 sm:-rotate-12" />
+        <SketchHeart className="hidden sm:block sm:absolute sm:right-[16%] sm:top-[48%] sm:w-9 sm:rotate-12" />
+        <SketchHeart
+          withSpark
+          className="absolute left-[10%] top-[34%] w-7 rotate-6 sm:left-[22%] sm:bottom-[30%] sm:top-auto sm:w-10"
+        />
+        <SketchHeart className="hidden md:block md:absolute md:left-[36%] md:bottom-[20%] md:w-8 md:-rotate-6" />
+        <SketchHeart
+          withSpark
+          className="absolute right-[10%] bottom-[26%] w-9 rotate-6 sm:right-[18%] sm:bottom-[26%] sm:w-11"
+        />
+        <SketchHeart className="absolute left-[48%] bottom-6 w-7 -rotate-12 sm:left-[50%] sm:bottom-[10%] sm:w-9" />
+        <SketchHeart className="absolute right-[28%] bottom-5 w-7 rotate-12 sm:right-[32%] sm:bottom-[16%] sm:w-9" />
+        <SketchHeart className="hidden lg:block lg:absolute lg:left-[30%] lg:top-[28%] lg:w-7 lg:rotate-12" />
       </motion.div>
 
       <motion.div
